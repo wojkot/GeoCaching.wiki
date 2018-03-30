@@ -57,17 +57,20 @@ As logged user you can add new safes, editing and removing it (but these only cr
 2. Click button **Add safe**
 3. Fill all fields
 4. Click button **Add**
-5. If everything is ok, you should see message with information of result of operation. New safe shoula appear on list.
+5. If everything is ok, you should see message with information of result of operation. New safe should appear on list.
 
 
 ## Tests
 
-To test some features mainly connected with situations when user must be logged in (addind, removing, editing safes), there is a special patch, which create test user with id and name. User phisically not exists in database. To test all feature please activate patch, by adding/uncommenting these lines in main app.js file:
+To test some features mainly connected with situations when user must be logged in (adding, removing, editing safes), there is a special patch, which create test user with id and name. User phisically not exists in database. To test all feature please activate patch, by adding/uncommenting these lines in main app.js file:
 
 `43.//Patches - uncomment only for testing purposes`
 
 `44.const addTestUser = require('./patches/patch_add_user');`
 
 `45.app.use(addTestUser.addUser)`
+
+Run test using command:
+`npm test`
 
 After running tests, patch should be removed (patch file is localized in directory 'patches').
